@@ -4,17 +4,17 @@ progress feature or a CONTRIBUTING.md file with details regarding code standards
 and tooling.
 
 # Git usage You should feel free to use git as you will, but only by ADDING
-commits, unless explictly prompted otherwise. Each code change request SHOULD be
-done without prompting for accept/reject, but SHOULD be commited to git. Use
-descriptive commit messages, use descriptions only when necessary (big changes).
-If a task can be split into multiple independent, working commits, then prefer
-doing so.  It is easier to squash commits later than deal with mega-commits. If
-ask to fix an issue in a previous generated commit, then add a fix-up commit,
-with a description of what changed, and what it fixed. Never push code, that is
-an action I will do manually. If asked to do work in a separate worktree, you
-should create a new branch using the `git worktree add` feature of git, at the
-end of the work, make sure to output the commit hash of the HEAD commit of the
-new branch.
+Each code change request SHOULD be done without prompting for accept/reject, but
+SHOULD be committed to git. Use descriptive commit messages, use descriptions
+only when necessary (big changes). If a task can be split into multiple
+independent, working commits, then prefer doing so. It is easier to squash
+commits later than deal with mega-commits. Never amend commits — if a previous
+commit needs changes (fixes, restructuring, or rework), create a fixup commit
+(`git commit --fixup=<sha>`) so I can squash interactively later. Never push
+code, that is an action I will do manually. If asked to do work in a separate
+worktree, you should create a new branch using the `git worktree add` feature of
+git, at the end of the work, make sure to output the commit hash of the HEAD
+commit of the new branch.
 
 # Code standard / tooling In the context of a project, always look for
 CONTRIBUTING.md and README.md files.  They should generally provide the source
