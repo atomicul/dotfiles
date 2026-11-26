@@ -5,6 +5,9 @@ return {{
     init = function() vim.cmd("colorscheme catppuccin") end,
     opts = {
         transparent_background = true,
+        color_overrides = {
+            all = { text = "#ffffff" },
+        },
         dim_inactive = {
             alpha = true,
             cmp = true,
