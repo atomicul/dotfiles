@@ -56,6 +56,7 @@ END_OF_FILE
     mkdir -p "$HOME/Documents/dev"
     tms config --paths "$HOME/Documents/dev" >/dev/null
     tms config --session 0 >/dev/null
+    tms config --picker-highlight-color '#44475a' --picker-highlight-text-color '#ffffff' >/dev/null
 }
 
 main "${@}"
