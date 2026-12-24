@@ -1,0 +1,231 @@
+# Mod key
+# Alt and Super keys are swapped in the keyboard input section below
+set $mod Mod4
+
+# Needed for icons
+font pango:RobotoMono Nerd Font Mono 8
+
+# Monitors
+# !! The configuration script in this repository should take care of this automatically
+set $primary-monitor "DP-6"
+set $secondary-monitor "HDMI-A-2"
+
+output $primary-monitor background ~/.config/sway/background1.jpg stretch
+output $secondary-monitor background ~/.config/sway/background2.jpg stretch
+
+# Machine specific modes and positions, not tracked in this repository
+include ~/.config/sway/outputs.conf
+
+# Give systemd/D-Bus services the Wayland display, so the desktop portals can start
+# (screen sharing, and apps such as Chrome reading the dark theme preference)
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user restart xdg-desktop-portal-gtk.service xdg-desktop-portal-wlr.service xdg-desktop-portal.service
+
+# Enable blue light filter
+exec gammastep -l 44.31667:23.8
+
+# Set gaps
+gaps inner 10
+gaps outer 5
+smart_gaps on
+
+# Disable window title bar
+default_border pixel 1
+default_floating_border pixel 1
+
+# Set keyboard layout to Dvorak Programmer
+input type:keyboard {
+    xkb_layout us
+    xkb_variant dvp
+    xkb_options ctrl:nocaps,altwin:swap_alt_win
+}
+
+# Start XDG autostart .desktop files using dex. See also
+# https://wiki.archlinux.org/index.php/XDG_Autostart
+# (delayed so that nm-applet below starts first, with its tray icon enabled)
+exec sleep 2 && dex --autostart --environment sway
+
+# Lock before suspend and on "loginctl lock-session"
+exec swayidle -w before-sleep 'swaylock -f' lock 'swaylock -f'
+
+# NetworkManager is the most popular way to manage wireless networks on Linux,
+# and nm-applet is a desktop environment-independent system tray GUI for it.
+exec nm-applet --indicator
+
+# Use pactl to adjust volume in PulseAudio.
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+
+# Media player controls
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioPause exec playerctl play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
+
+# Screenshots
+bindsym Ctrl+Print exec ~/.config/sway/screenshot.sh full
+bindsym Shift+Print exec ~/.config/sway/screenshot.sh window
+bindsym Print exec ~/.config/sway/screenshot.sh area
+# also works with insert
+bindsym Ctrl+Insert exec ~/.config/sway/screenshot.sh full
+bindsym Shift+Insert exec ~/.config/sway/screenshot.sh window
+bindsym Insert exec ~/.config/sway/screenshot.sh area
+
+# Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod
+
+# Move windows with mouse by holding $mod
+tiling_drag enable
+
+# Kill focused window
+bindsym $mod+Shift+q kill
+
+# Start rofi
+bindsym $mod+d exec rofi -show run
+bindsym $mod+Shift+d exec ~/.config/sway/window-switcher.sh
+
+# Enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen toggle
+
+# Split in horizontal orientation
+bindsym $mod+Shift+ampersand split h
+
+# Split in vertical orientation
+bindsym $mod+Shift+apostrophe split v
+
+# Change container layout (tabbed, toggle split)
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# Toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# Change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# Focus the parent container
+bindsym $mod+a focus parent
+
+# Change focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# "class" matches XWayland windows, "app_id" matches native Wayland windows.
+set $ws1 "1: Terminal "
+bindsym $mod+Return exec xfce4-terminal --hide-menubar --hide-borders --hide-toolbar -e /usr/local/bin/tmux-shell --font="RobotoMono Nerd Font Mono Regular"
+exec xfce4-terminal --hide-menubar --hide-borders --hide-toolbar -e /usr/local/bin/tmux-shell --font="RobotoMono Nerd Font Mono Regular"
+assign [class="Xfce4-terminal"] $ws1
+assign [app_id="(?i)^xfce4-terminal"] $ws1
+
+set $ws2 "2"
+set $ws3 "3"
+set $ws10 "0: Browser "
+
+set $ws4 "4: Gimp "
+exec gimp
+assign [class="Gimp"] $ws4
+assign [app_id="(?i)^gimp"] $ws4
+
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+
+# The number row uses keycodes: on Programmer Dvorak the digits are shifted, and
+# Sway would otherwise confuse $mod+1 with $mod+Shift+1.
+# switch to workspace on primary monitor
+bindcode $mod+14 workspace $ws1; move workspace to output $primary-monitor
+bindcode $mod+17 workspace $ws2; move workspace to output $primary-monitor
+bindcode $mod+13 workspace $ws3; move workspace to output $primary-monitor
+bindcode $mod+18 workspace $ws4; move workspace to output $primary-monitor
+bindcode $mod+12 workspace $ws5; move workspace to output $primary-monitor
+bindcode $mod+19 workspace $ws6; move workspace to output $primary-monitor
+bindcode $mod+11 workspace $ws7; move workspace to output $primary-monitor
+bindcode $mod+20 workspace $ws8; move workspace to output $primary-monitor
+bindcode $mod+15 workspace $ws9; move workspace to output $primary-monitor
+bindcode $mod+16 workspace $ws10; move workspace to output $primary-monitor
+
+# switch to workspace on secondary monitor
+bindcode $mod+Ctrl+14 workspace $ws1; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+17 workspace $ws2; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+13 workspace $ws3; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+18 workspace $ws4; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+12 workspace $ws5; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+19 workspace $ws6; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+11 workspace $ws7; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+20 workspace $ws8; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+15 workspace $ws9; move workspace to output $secondary-monitor
+bindcode $mod+Ctrl+16 workspace $ws10; move workspace to output $secondary-monitor
+
+# move focused container to workspace
+bindcode $mod+Shift+14 move container to workspace $ws1
+bindcode $mod+Shift+17 move container to workspace $ws2
+bindcode $mod+Shift+13 move container to workspace $ws3
+bindcode $mod+Shift+18 move container to workspace $ws4
+bindcode $mod+Shift+12 move container to workspace $ws5
+bindcode $mod+Shift+19 move container to workspace $ws6
+bindcode $mod+Shift+11 move container to workspace $ws7
+bindcode $mod+Shift+20 move container to workspace $ws8
+bindcode $mod+Shift+15 move container to workspace $ws9
+bindcode $mod+Shift+16 move container to workspace $ws10
+
+# reload the configuration file
+bindsym $mod+Shift+c reload
+# Sway cannot restart in place, so this reloads too
+bindsym $mod+Shift+r reload
+# lock screen
+bindsym $mod+Shift+x exec swaylock -f
+# exit Sway (logs you out)
+bindsym $mod+Shift+e exit
+
+# Resize window
+mode "resize" {
+        # These bindings trigger as soon as you enter the resize mode
+        bindsym h resize shrink width 5 px or 5 ppt
+        bindsym k resize grow height 5 px or 5 ppt
+        bindsym j resize shrink height 5 px or 5 ppt
+        bindsym l resize grow width 5 px or 5 ppt
+
+        # back to normal: Enter or Escape or $mod+r
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# class                 border  bground text    indicator child_border
+client.focused          #6272A4 #6272A4 #F8F8F2 #6272A4   #6272A4
+client.focused_inactive #44475A #44475A #F8F8F2 #44475A   #44475A
+client.unfocused        #282A36 #282A36 #BFBFBF #282A36   #282A36
+client.urgent           #44475A #FF5555 #F8F8F2 #FF5555   #FF5555
+client.placeholder      #282A36 #282A36 #F8F8F2 #282A36   #282A36
+
+client.background       #F8F8F2
+
+bar {
+  status_command i3status
+  position top
+  colors {
+    background #282A36
+    statusline #F8F8F2
+    separator  #44475A
+
+    focused_workspace  #44475A #44475A #F8F8F2
+    active_workspace   #282A36 #44475A #F8F8F2
+    inactive_workspace #282A36 #282A36 #BFBFBF
+    urgent_workspace   #FF5555 #FF5555 #F8F8F2
+    binding_mode       #FF5555 #FF5555 #F8F8F2
+  }
+}

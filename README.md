@@ -1,6 +1,6 @@
 # dotfiles
 
-Tested on Pop os 22.04
+Tested on Pop os 24.04
 
 ```bash
 git clone 'https://github.com/atomicul/dotfiles' /tmp/dotfiles && cd /tmp/dotfiles && ./install.sh

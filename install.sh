@@ -14,7 +14,7 @@ function main () {
     cp ./keyboard /tmp/keyboard \
         && sudo mv /tmp/keyboard /etc/default/keyboard
 
-    bin/i3wm.sh
+    bin/sway.sh
 
     bin/tmux.sh
 

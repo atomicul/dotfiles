@@ -1,0 +1,20 @@
+# Dracula colors
+color=282a36
+indicator-radius=120
+indicator-thickness=10
+show-failed-attempts
+inside-color=44475add
+inside-ver-color=44475add
+inside-wrong-color=44475add
+inside-clear-color=44475add
+ring-color=6272a4dd
+ring-ver-color=50fa7bdd
+ring-wrong-color=ff5555dd
+ring-clear-color=f1fa8cdd
+line-uses-ring
+key-hl-color=ff79c6dd
+bs-hl-color=ffb86cdd
+separator-color=44475add
+text-color=6272a4
+text-ver-color=50fa7b
+text-wrong-color=ff5555
