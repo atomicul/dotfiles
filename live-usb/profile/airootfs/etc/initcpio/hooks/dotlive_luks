@@ -1,0 +1,28 @@
+#!/usr/bin/ash
+
+run_hook() {
+    export mount_handler="dotlive_mount_handler"
+}
+
+dotlive_mount_handler() {
+    if [ -n "${cow_device}" ] && resolve_device "${cow_device}" >/dev/null &&
+        cryptsetup isLuks "${cow_device}"; then
+        unlock_persistence
+    fi
+    archiso_mount_handler "$1"
+}
+
+unlock_persistence() {
+    echo
+    echo "Persistence is encrypted (keyboard layout: Programmer Dvorak)"
+    until cryptsetup open "${cow_device}" persistence; do
+        sleep 1
+    done
+    cow_device=/dev/mapper/persistence
+
+    # build.sh cannot create this without root, so a new file is formatted on first boot
+    if [ -z "$(blkid -p -o value -s TYPE "${cow_device}")" ]; then
+        echo "Formatting the new persistence file..."
+        mke2fs -q -t ext4 -E nodiscard "${cow_device}"
+    fi
+}

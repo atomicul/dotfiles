@@ -1,0 +1,31 @@
+#!/bin/bash
+
+export XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
+export WLR_RENDERER_ALLOW_SOFTWARE=1
+
+main () {
+    readarray -t monitors < <(connected_monitors)
+    set_monitor primary-monitor "${monitors[0]}"
+    set_monitor secondary-monitor "${monitors[1]}"
+
+    mkdir -p "$HOME/.local/state"
+    sway --unsupported-gpu >"$HOME/.local/state/sway.log" 2>&1
+}
+
+# Prints connector names such as DP-6, the widest monitor first
+connected_monitors () {
+    local connector
+    for connector in /sys/class/drm/card*-*; do
+        if [ "$(cat "$connector/status")" = "connected" ]; then
+            echo "$(head -n 1 "$connector/modes") ${connector##*/card?-}"
+        fi
+    done | sort -rn | awk '{ print $2 }'
+}
+
+# The stick moves between machines, so this runs at every login
+set_monitor () {
+    local variable=$1 connector=${2:-none}
+    sed -i -E "s/^(set \\\$$variable ).*/\1\"$connector\"/" "$HOME/.config/sway/config"
+}
+
+main

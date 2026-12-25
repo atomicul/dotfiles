@@ -1,0 +1,11 @@
+#!/bin/bash
+
+build() {
+    add_binary mke2fs
+    add_file /etc/mke2fs.conf
+    add_runscript
+}
+
+help() {
+    echo "Unlocks an encrypted persistence file before archiso mounts it"
+}

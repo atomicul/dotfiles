@@ -1,0 +1,9 @@
+{
+    "persistence": [
+        {
+            "image": "/dotlive.iso",
+            "backend": "/persistence/dotlive.dat",
+            "autosel": 1
+        }
+    ]
+}
