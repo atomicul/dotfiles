@@ -11,6 +11,8 @@ unset GTK_IM_MODULE QT_IM_MODULE CLUTTER_IM_MODULE SDL_IM_MODULE XMODIFIERS IM_C
 nvidia=$(readlink -f /dev/dri/by-path/pci-0000:01:00.0-card)
 [ -c "$nvidia" ] && export WLR_DRM_DEVICES="$nvidia"
 
+export WLR_RENDERER=vulkan
+
 mkdir -p "$HOME/.local/state"
 sway --unsupported-gpu > "$HOME/.local/state/sway.log" 2>&1
 status=$?
