@@ -130,6 +130,9 @@ assign [app_id="(?i)^xfce4-terminal"] $ws1
 set $ws2 "2"
 set $ws3 "3"
 set $ws10 "0: Browser "
+exec google-chrome-stable
+assign [class="Google-chrome"] $ws10
+assign [app_id="(?i)^google-chrome"] $ws10
 
 set $ws4 "4: Gimp "
 exec gimp

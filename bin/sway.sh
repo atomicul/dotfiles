@@ -144,6 +144,9 @@ configure () {
     mkdir -p "$HOME/.config/rofi"
     cp ./rofi/config.rasi "$HOME/.config/rofi"
 
+    mkdir -p "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml"
+    cp ./xfce4/xfce4-terminal.xml "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml"
+
     gsettings set org.gnome.desktop.interface color-scheme prefer-dark
     gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
 }
